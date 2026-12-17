@@ -10,7 +10,7 @@ pub struct App {
 impl Default for App {
     fn default() -> Self {
         Self {
-            paint: Paint::new(250.0, 200.0),
+            paint: Paint::new(900.0),
         }
     }
 }

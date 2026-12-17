@@ -2,38 +2,45 @@ use egui::{Color32, Pos2, Rect, Sense, Stroke, Vec2, emath::RectTransform};
 
 #[derive(Default)]
 pub struct Paint {
-    width: f32,
-    height: f32,
+    max_width: f32,
     strokes: Vec<Vec<Pos2>>,
     current: Vec<Pos2>,
 }
 
 impl Paint {
-    pub fn new(width: f32, height: f32) -> Self {
+    pub fn new(max_width: f32) -> Self {
         Self {
-            width,
-            height,
+            max_width,
             ..Default::default()
         }
     }
 }
 
 impl egui::Widget for &mut Paint {
-    fn ui(self, ui: &mut egui::Ui) -> egui::Response{
-        let size = Vec2::new(self.width, self.height);
+    fn ui(self, ui: &mut egui::Ui) -> egui::Response {
+        let scaled_width = ui.available_width().clamp(100.0, self.max_width);
+        let height_ratio = 0.40595;
+        let size = Vec2::new(scaled_width, scaled_width * height_ratio);
         let (response, painter) = ui.allocate_painter(size, Sense::drag());
         let rect = response.rect;
 
         // background
         painter.rect_filled(rect, 8.0, Color32::from_rgb(255, 255, 255));
 
-        let to_screen = RectTransform::from_to(Rect::from_min_size(Pos2::ZERO, Vec2::splat(1.0)), response.rect);
+        egui::Image::new(egui::include_image!("../assets/field_images/field2026.png"))
+            .corner_radius(8.0)
+            .paint_at(ui, rect);
+
+        let to_screen = RectTransform::from_to(
+            Rect::from_min_size(Pos2::ZERO, Vec2::splat(1.0)),
+            response.rect,
+        );
         let from_screen = to_screen.inverse();
 
         // track drag input
-        if let Some(pos) = response.interact_pointer_pos(){
+        if let Some(pos) = response.interact_pointer_pos() {
             let norm = from_screen * pos;
-            if self.current.last() != Some(&norm){
+            if self.current.last() != Some(&norm) {
                 self.current.push(norm);
             }
         }
