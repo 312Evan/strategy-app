@@ -1,3 +1,5 @@
+use egui::Color32;
+
 use crate::{elements::{
     paint::Paint,
     sidebar::{Sidebar, SidebarButton},
