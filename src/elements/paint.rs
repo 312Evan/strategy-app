@@ -1,5 +1,7 @@
 use egui::{Color32, Pos2, Rect, Sense, Stroke, Vec2, emath::RectTransform};
 
+
+// TODO: I'd like to change this in the future to use a custom type for strokes that stores color to reduce complexity
 #[derive(Default)]
 pub struct Paint {
     max_width: f32,

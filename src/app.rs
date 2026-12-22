@@ -1,4 +1,4 @@
-use egui::Color32;
+use egui::{Image, include_image};
 
 use crate::{elements::{
     paint::Paint,
@@ -30,10 +30,10 @@ impl eframe::App for App {
 
             // Sidebar
             let mut sidebar_buttons: Vec<SidebarButton> = Vec::new();
-            sidebar_buttons.push(SidebarButton::new("Home", || println!("home")));
-            sidebar_buttons.push(SidebarButton::new("Field", || println!("field")));
-            sidebar_buttons.push(SidebarButton::new("Scouting Data", || println!("Scouting data")));
-            sidebar_buttons.push(SidebarButton::new("Blue Alliance Data", || println!("Blue alliance")));
+            sidebar_buttons.push(SidebarButton::new(Image::new(include_image!("assets/icons/house.svg")), "Home", || println!("home")));
+            sidebar_buttons.push(SidebarButton::new(Image::new(include_image!("assets/icons/notebook-pen.svg")),"Strategy Planning", || println!("field")));
+            sidebar_buttons.push(SidebarButton::new(Image::new(include_image!("assets/icons/database-search.svg")), "Scouting Data", || println!("Scouting data")));
+            sidebar_buttons.push(SidebarButton::new(Image::new(include_image!("assets/icons/chart.svg")), "Blue Alliance Data", || println!("Blue alliance")));
             let mut sidetab = Sidebar::new(sidebar_buttons);
             sidetab.show(ui);
 

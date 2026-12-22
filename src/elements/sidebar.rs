@@ -1,15 +1,19 @@
+use egui::Color32;
+
 pub struct SidebarButton<'a> {
-    text: &'a str,
+    icon: egui::Image<'a>,
+    tooltip: String,
     action: Box<dyn FnMut() + 'a>,
 }
 
 impl<'a> SidebarButton<'a> {
-    pub fn new<F>(text: &'a str, action: F) -> Self
+    pub fn new<F>(icon: egui::Image<'a>, tooltip: &str, action: F) -> Self
     where
         F: FnMut() + 'a,
     {
         Self {
-            text,
+            icon,
+            tooltip: tooltip.to_string(),
             action: Box::new(action),
         }
     }
@@ -17,9 +21,11 @@ impl<'a> SidebarButton<'a> {
 
 impl<'a> egui::Widget for &mut SidebarButton<'a> {
     fn ui(self, ui: &mut egui::Ui) -> egui::Response {
-        let size = egui::vec2(ui.available_width(), 32.0);
-        let button = egui::Button::new(self.text);
-        let response = ui.add_sized(size, button);
+        let size = egui::vec2(ui.available_width(), ui.available_width());
+        let button = egui::Button::new(self.icon.clone().tint(Color32::from_rgb(124, 126, 143)))
+            .corner_radius(15);
+        let response = ui.add_sized(size, button)
+        .on_hover_text(self.tooltip.clone());
 
         if response.clicked() {
             (self.action)();
@@ -37,7 +43,7 @@ pub struct Sidebar<'a> {
 impl<'a> Sidebar<'a> {
     pub fn new(sidebar_buttons: Vec<SidebarButton<'a>>) -> Self {
         Self {
-            width: 120.0,
+            width: 65.0,
             sidebar_buttons,
         }
     }
