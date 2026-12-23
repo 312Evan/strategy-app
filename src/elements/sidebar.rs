@@ -43,7 +43,7 @@ pub struct Sidebar<'a> {
 impl<'a> Sidebar<'a> {
     pub fn new(sidebar_buttons: Vec<SidebarButton<'a>>) -> Self {
         Self {
-            width: 65.0,
+            width: 60.0,
             sidebar_buttons,
         }
     }

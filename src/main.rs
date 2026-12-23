@@ -1,6 +1,6 @@
 mod app;
 mod elements;
-mod page;
+mod pages;
 
 fn main() {
     let app_name = "2068 Strategy";
