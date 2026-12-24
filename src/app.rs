@@ -7,14 +7,14 @@ use crate::{elements::{
 
 pub struct App {
     paint: Paint,
-    pages: Vec<pages::Page>
+    pages: Vec<Box<dyn pages::Page>>
 }
 
 impl Default for App {
     fn default() -> Self {
         Self {
             paint: Paint::new(900.0),
-            pages: Vec::new(),
+            pages: vec![],
         }
     }
 }
